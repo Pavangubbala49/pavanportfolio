@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Core — Portfolio CMS</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg">
+      <div class="login-orb orb-1"></div>
+      <div class="login-orb orb-2"></div>
+      <div class="login-orb orb-3"></div>
+    </div>
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">&#9889;</div>
+        <div>
+          <div class="logo-title">Admin Core</div>
+          <div class="logo-sub">Portfolio CMS</div>
+        </div>
+      </div>
+      <h1 class="login-heading">Welcome Back</h1>
+      <p class="login-desc">Sign in to manage your portfolio content.</p>
+      <form id="login-form" autocomplete="off">
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">&#128274;</span>
+            <input type="password" id="login-password" placeholder="Enter admin password" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">&#128065;</button>
+          </div>
+        </div>
+        <div class="login-error" id="login-error"></div>
+        <button type="submit" class="btn-login" id="login-btn">
+          <span>Sign In</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+      <div class="login-hint">Default password: <code>pavan2024</code></div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN SHELL ===== -->
+  <div id="admin-shell" class="admin-shell hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <div class="s-logo-icon">&#9889;</div>
+          <div>
+            <div class="s-logo-title">Admin Core</div>
+            <div class="s-logo-sub">KPM Portfolio</div>
+          </div>
+        </div>
+        <button class="sidebar-collapse" id="sidebar-collapse" aria-label="Collapse sidebar">&#8249;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <button class="nav-btn active" data-panel="dashboard">
+          <span class="nav-icon">&#128202;</span><span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-btn" data-panel="hero">
+          <span class="nav-icon">&#127968;</span><span class="nav-label">Hero &amp; About</span>
+        </button>
+        <button class="nav-btn" data-panel="projects">
+          <span class="nav-icon">&#128640;</span><span class="nav-label">Projects</span>
+          <span class="nav-badge" id="badge-projects">0</span>
+        </button>
+        <button class="nav-btn" data-panel="skills">
+          <span class="nav-icon">&#9889;</span><span class="nav-label">Skills</span>
+        </button>
+        <button class="nav-btn" data-panel="timeline">
+          <span class="nav-icon">&#128197;</span><span class="nav-label">Timeline</span>
+        </button>
+
+        <div class="nav-section-label">Communication</div>
+        <button class="nav-btn" data-panel="messages">
+          <span class="nav-icon">&#9993;&#65039;</span><span class="nav-label">Messages</span>
+          <span class="nav-badge unread" id="badge-messages">0</span>
+        </button>
+
+        <div class="nav-section-label">System</div>
+        <button class="nav-btn" data-panel="settings">
+          <span class="nav-icon">&#9881;&#65039;</span><span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="view-portfolio-btn">
+          <span>View Portfolio</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button class="logout-btn" id="logout-btn">
+          <span>&#128682;</span><span class="nav-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="admin-main">
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="hamburger-admin" id="hamburger-admin">&#9776;</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-right">
+          <div class="topbar-time" id="topbar-time">--:--</div>
+          <div class="topbar-user">KPM</div>
+        </div>
+      </header>
+
+      <!-- ===== PANEL: DASHBOARD ===== -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <h2>Dashboard</h2>
+          <p>Overview of your portfolio content</p>
+        </div>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">&#128640;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-projects">0</div>
+              <div class="stat-label">Projects</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#9889;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-skills">0</div>
+              <div class="stat-label">Skills</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#128197;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-timeline">0</div>
+              <div class="stat-label">Timeline Events</div>
+            </div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-icon">&#9993;&#65039;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-messages">0</div>
+              <div class="stat-label">Messages</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>Recent Messages</h3>
+              <button class="btn-sm" data-panel="messages">View All</button>
+            </div>
+            <div id="dash-messages-list" class="dash-messages"></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="quick-actions">
+              <button class="qa-btn" data-panel="projects" data-action="new">
+                <span>&#10133;</span> Add Project
+              </button>
+              <button class="qa-btn" data-panel="skills" data-action="new">
+                <span>&#9889;</span> Add Skill
+              </button>
+              <button class="qa-btn" data-panel="timeline" data-action="new">
+                <span>&#128197;</span> Add Timeline Event
+              </button>
+              <button class="qa-btn" id="qa-export">
+                <span>&#128230;</span> Export Data
+              </button>
+              <a href="index.html" target="_blank" class="qa-btn">
+                <span>&#128279;</span> Preview Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL: HERO & ABOUT ===== -->
+      <section class="panel" id="panel-hero">
+        <div class="panel-header">
+          <h2>Hero &amp; About</h2>
+          <p>Edit your personal introduction and about section</p>
+        </div>
+        <div class="form-card">
+          <h3 class="form-card-title">Hero Section</h3>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Full Name</label>
+              <input type="text" id="hero-name" placeholder="Your Full Name" />
+            </div>
+            <div class="field-group">
+              <label>Availability Badge</label>
+              <input type="text" id="hero-badge" placeholder="e.g. Available for Work" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Taglines (one per line — cycling typed text)</label>
+            <textarea id="hero-taglines" rows="5" placeholder="Full Stack Developer&#10;3D Web Engineer&#10;Creative Technologist"></textarea>
+          </div>
+          <div class="field-group">
+            <label>Hero Sub-tagline</label>
+            <input type="text" id="hero-sub" placeholder="Crafting immersive digital experiences..." />
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 class="form-card-title">About Section</h3>
+          <div class="field-group">
+            <label>Bio Paragraph 1</label>
+            <textarea id="about-bio1" rows="3" placeholder="Main introduction paragraph..."></textarea>
+          </div>
+          <div class="field-group">
+            <label>Bio Paragraph 2</label>
+            <textarea id="about-bio2" rows="3" placeholder="Second bio paragraph..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Education</label>
+              <input type="text" id="about-education" placeholder="Computer Science &amp; Engineering" />
+            </div>
+            <div class="field-group">
+              <label>Location</label>
+              <input type="text" id="about-location" placeholder="India" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Availability</label>
+              <input type="text" id="about-availability" placeholder="Open to Opportunities" />
+            </div>
+            <div class="field-group">
+              <label>Passion</label>
+              <input type="text" id="about-passion" placeholder="3D Web &amp; AI Interfaces" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 class="form-card-title">Contact Details</h3>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Email</label>
+              <input type="email" id="contact-email" placeholder="you@email.com" />
+            </div>
+            <div class="field-group">
+              <label>LinkedIn URL</label>
+              <input type="url" id="contact-linkedin" placeholder="https://linkedin.com/in/..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>GitHub URL</label>
+              <input type="url" id="contact-github" placeholder="https://github.com/..." />
+            </div>
+            <div class="field-group">
+              <label>GitHub Username (display)</label>
+              <input type="text" id="contact-github-user" placeholder="yourhandle" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-save" id="save-hero">&#128190; Save All Changes</button>
+        </div>
+      </section>
+
+      <!-- ===== PANEL: PROJECTS ===== -->
+      <section class="panel" id="panel-projects">
+        <div class="panel-header">
+          <h2>Projects</h2>
+          <p>Manage your featured work</p>
+          <button class="btn-add" id="btn-add-project">&#10133; Add Project</button>
+        </div>
+
+        <div class="items-list" id="projects-list"></div>
+
+        <!-- Project Form Modal -->
+        <div class="modal-overlay hidden" id="project-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3 id="project-modal-title">Add Project</h3>
+              <button class="modal-close" id="close-project-modal">&#10005;</button>
+            </div>
+            <div class="modal-body">
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Project Title</label>
+                  <input type="text" id="proj-title" placeholder="e.g. AI-Powered Dashboard" />
+                </div>
+                <div class="field-group">
+                  <label>3D Shape</label>
+                  <select id="proj-shape">
+                    <option value="sphere">Sphere</option>
+                    <option value="torus">Torus</option>
+                    <option value="box">Box</option>
+                    <option value="octahedron">Octahedron</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Accent Color</label>
+                  <div class="color-row">
+                    <input type="color" id="proj-color" value="#7c3aed" />
+                    <input type="text" id="proj-color-text" placeholder="#7c3aed" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>Badge (optional)</label>
+                  <input type="text" id="proj-badge" placeholder="e.g. Featured" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Description</label>
+                <textarea id="proj-desc" rows="3" placeholder="Describe your project..."></textarea>
+              </div>
+              <div class="field-group">
+                <label>Tech Stack (comma-separated)</label>
+                <input type="text" id="proj-tech" placeholder="React, Node.js, MongoDB, Three.js" />
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Live Demo URL</label>
+                  <input type="url" id="proj-live" placeholder="https://..." />
+                </div>
+                <div class="field-group">
+                  <label>GitHub URL</label>
+                  <input type="url" id="proj-github" placeholder="https://github.com/..." />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-cancel" id="cancel-project-modal">Cancel</button>
+              <button class="btn-save" id="save-project-modal">&#128190; Save Project</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL: SKILLS ===== -->
+      <section class="panel" id="panel-skills">
+        <div class="panel-header">
+          <h2>Skills</h2>
+          <p>Manage your expertise and skill bars</p>
+          <button class="btn-add" id="btn-add-skill">&#10133; Add Skill</button>
+        </div>
+
+        <div class="skills-categories" id="skills-categories"></div>
+
+        <!-- Skill Form Modal -->
+        <div class="modal-overlay hidden" id="skill-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3 id="skill-modal-title">Add Skill</h3>
+              <button class="modal-close" id="close-skill-modal">&#10005;</button>
+            </div>
+            <div class="modal-body">
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Skill Name</label>
+                  <input type="text" id="skill-name" placeholder="e.g. React.js" />
+                </div>
+                <div class="field-group">
+                  <label>Category</label>
+                  <select id="skill-category">
+                    <option value="Frontend">Frontend</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Database &amp; Cloud">Database &amp; Cloud</option>
+                    <option value="AI &amp; Tools">AI &amp; Tools</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Proficiency: <span id="skill-pct-display">80%</span></label>
+                  <input type="range" id="skill-pct" min="10" max="100" value="80" class="range-input" />
+                </div>
+                <div class="field-group">
+                  <label>Accent Color</label>
+                  <div class="color-row">
+                    <input type="color" id="skill-color" value="#7c3aed" />
+                    <input type="text" id="skill-color-text" placeholder="#7c3aed" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-cancel" id="cancel-skill-modal">Cancel</button>
+              <button class="btn-save" id="save-skill-modal">&#128190; Save Skill</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL: TIMELINE ===== -->
+      <section class="panel" id="panel-timeline">
+        <div class="panel-header">
+          <h2>Timeline</h2>
+          <p>Manage your journey events</p>
+          <button class="btn-add" id="btn-add-timeline">&#10133; Add Event</button>
+        </div>
+
+        <div class="items-list" id="timeline-list"></div>
+
+        <!-- Timeline Form Modal -->
+        <div class="modal-overlay hidden" id="timeline-modal">
+          <div class="modal">
+            <div class="modal-header">
+              <h3 id="timeline-modal-title">Add Timeline Event</h3>
+              <button class="modal-close" id="close-timeline-modal">&#10005;</button>
+            </div>
+            <div class="modal-body">
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Year / Period</label>
+                  <input type="text" id="tl-year" placeholder="e.g. 2022 or 2021-2024" />
+                </div>
+                <div class="field-group">
+                  <label>Emoji Icon</label>
+                  <input type="text" id="tl-icon" placeholder="&#127891;" maxlength="4" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Title</label>
+                <input type="text" id="tl-title" placeholder="e.g. B.Tech — Computer Science" />
+              </div>
+              <div class="field-group">
+                <label>Subtitle</label>
+                <input type="text" id="tl-subtitle" placeholder="e.g. Started Undergraduate Degree" />
+              </div>
+              <div class="field-group">
+                <label>Description</label>
+                <textarea id="tl-desc" rows="3" placeholder="What happened during this period..."></textarea>
+              </div>
+              <div class="field-group">
+                <label>Tags (comma-separated)</label>
+                <input type="text" id="tl-tags" placeholder="React, Node.js, MongoDB" />
+              </div>
+              <div class="field-group">
+                <label class="toggle-label">
+                  <input type="checkbox" id="tl-active" />
+                  <span class="toggle-slider"></span>
+                  <span>Mark as Current / Active Event</span>
+                </label>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-cancel" id="cancel-timeline-modal">Cancel</button>
+              <button class="btn-save" id="save-timeline-modal">&#128190; Save Event</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL: MESSAGES ===== -->
+      <section class="panel" id="panel-messages">
+        <div class="panel-header">
+          <h2>Messages</h2>
+          <p>Contact form submissions from your portfolio</p>
+          <button class="btn-danger-sm" id="btn-clear-messages">&#128465; Clear All</button>
+        </div>
+        <div id="messages-list" class="messages-full-list"></div>
+      </section>
+
+      <!-- ===== PANEL: SETTINGS ===== -->
+      <section class="panel" id="panel-settings">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <p>System configuration and data management</p>
+        </div>
+
+        <div class="settings-grid">
+          <div class="form-card">
+            <h3 class="form-card-title">&#128272; Change Password</h3>
+            <div class="field-group">
+              <label>Current Password</label>
+              <input type="password" id="current-pw" placeholder="Current password" />
+            </div>
+            <div class="field-group">
+              <label>New Password</label>
+              <input type="password" id="new-pw" placeholder="New password (min 6 chars)" />
+            </div>
+            <div class="field-group">
+              <label>Confirm New Password</label>
+              <input type="password" id="confirm-pw" placeholder="Repeat new password" />
+            </div>
+            <div class="form-actions">
+              <button class="btn-save" id="change-pw-btn">&#128272; Update Password</button>
+            </div>
+            <div class="settings-msg" id="pw-msg"></div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="form-card-title">&#128230; Data Management</h3>
+            <p class="settings-desc">Export or import your portfolio data as JSON. Use this for backups or migrating between devices.</p>
+            <div class="data-actions">
+              <button class="btn-save" id="export-data-btn">&#128228; Export Data (JSON)</button>
+              <label class="btn-outline-admin" for="import-data-input">&#128229; Import Data (JSON)</label>
+              <input type="file" id="import-data-input" accept=".json" hidden />
+            </div>
+          </div>
+
+          <div class="form-card danger-card">
+            <h3 class="form-card-title">&#9888;&#65039; Reset Portfolio Data</h3>
+            <p class="settings-desc">Resets all portfolio content to the original defaults. This cannot be undone.</p>
+            <div class="form-actions">
+              <button class="btn-danger" id="reset-data-btn">&#128260; Reset to Defaults</button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 class="form-card-title">&#8505;&#65039; About Admin Core</h3>
+            <div class="about-admin-info">
+              <div class="info-row"><span>Version</span><span>1.0.0</span></div>
+              <div class="info-row"><span>Storage</span><span>localStorage</span></div>
+              <div class="info-row"><span>Portfolio</span><span>Kumar Pavan Manikantha Gubbala</span></div>
+              <div class="info-row"><span>Built with</span><span>Vanilla JS + Three.js</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global Toast -->
+  <div class="admin-toast-container" id="admin-toast-container"></div>
+
+  <!-- Confirm Dialog -->
+  <div class="confirm-overlay hidden" id="confirm-overlay">
+    <div class="confirm-dialog">
+      <div class="confirm-icon">&#9888;&#65039;</div>
+      <h3 class="confirm-title" id="confirm-title">Are you sure?</h3>
+      <p class="confirm-msg" id="confirm-msg">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-cancel" id="confirm-cancel">Cancel</button>
+        <button class="btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

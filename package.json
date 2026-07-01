@@ -1,0 +1,10 @@
+{
+  "name": "pavan-portfolio",
+  "version": "1.0.0",
+  "description": "Kumar Pavan Manikantha Gubbala - 3D Portfolio",
+  "scripts": {
+    "dev": "npx live-server --port=5500 --open=index.html --no-browser=false"
+  },
+  "keywords": ["portfolio", "threejs", "3d"],
+  "author": "Kumar Pavan Manikantha Gubbala"
+}
